@@ -1,0 +1,17 @@
+
+{
+  "expo": {
+    "name": "Fraim Watch",
+    "slug": "fraim-watch",
+    "scheme": "fraimwatch",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#09090b",
+    "android": {
+      "package": "com.fraimwatch.app",
+      "backgroundColor": "#09090b"
+    },
+    "plugins": ["expo-router"]
+  }
+}
