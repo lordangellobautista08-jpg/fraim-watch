@@ -1,6 +1,6 @@
 // src/theme/index.js
 // One place to import the whole theme from:
-//   import { colors, fonts, textStyles, spacing, radii, useTheme } from '../theme';
+//   import { colors, fonts, textStyles, spacing, radii, motion, useTheme } from '../theme';
 
 export { colors } from './colors';
 export { fonts, fontKeys, textStyles } from './typography';
@@ -13,6 +13,7 @@ export {
   getBanner,
 } from './pathways';
 export { useTheme } from './useTheme';
+export { motion, motionMs } from './motion';
 
 // Spacing scale (in density-independent pixels)
 export const spacing = {

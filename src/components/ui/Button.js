@@ -5,14 +5,21 @@
 //   check     = the "Mark as watched" button. Set active={true} when the
 //               title is already watched and it turns accent-tinted.
 //
+// Built on PressableScale, so every button gets the shared press feel,
+// an optional haptic tick, and a visible focus ring for keyboard / remote use.
+//
 // Example:
 //   <Button title="Sign In" onPress={signIn} />
 //   <Button title="Mark as watched" variant="check" active={watched} onPress={toggle} />
 //   <Button title="Play" icon="play" fullWidth={false} onPress={play} />
+//
+// haptic (optional): 'light' | 'medium' | 'selection' | 'success' | false.
+//   If you leave it out: 'selection' for the check variant, 'light' for the others.
 
-import { Pressable, Text, ActivityIndicator, View, StyleSheet } from 'react-native';
+import { Text, ActivityIndicator, View, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme, textStyles, radii } from '../../theme';
+import PressableScale from './PressableScale';
 
 export default function Button({
   title,
@@ -23,6 +30,7 @@ export default function Button({
   loading = false,
   fullWidth = true,
   icon,
+  haptic,
   style,
   textStyle,
   accessibilityLabel,
@@ -47,23 +55,23 @@ export default function Button({
   }
 
   const isOff = disabled || loading;
+  const hapticKind = haptic !== undefined ? haptic : variant === 'check' ? 'selection' : 'light';
 
   return (
-    <Pressable
+    <PressableScale
       onPress={onPress}
       disabled={isOff}
+      haptic={hapticKind}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel || title}
-      accessibilityState={{ disabled: isOff }}
-      style={({ pressed }) => [
+      accessibilityState={variant === 'check' ? { selected: active } : undefined}
+      style={[
         styles.base,
         {
           backgroundColor: bg,
           borderColor: border,
           alignSelf: fullWidth ? 'stretch' : 'flex-start',
         },
-        pressed && styles.pressed,
-        isOff && styles.disabled,
         style,
       ]}
     >
@@ -77,7 +85,7 @@ export default function Button({
           <Text style={[labelFont, { color: labelColor }, textStyle]}>{title}</Text>
         </View>
       )}
-    </Pressable>
+    </PressableScale>
   );
 }
 
@@ -93,6 +101,4 @@ const styles = StyleSheet.create({
   },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
   icon: { marginRight: 8 },
-  pressed: { opacity: 0.82 },
-  disabled: { opacity: 0.5 },
 });
