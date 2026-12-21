@@ -1,18 +1,20 @@
-// app/(tabs)/library.js
+
+// app/universe/marvel/library.js
 // Library screen (placeholder data, but the controls really work):
 //   - top tabs: All / Movies / Series / For You
 //   - search by title or year
 //   - Filters panel: watched status and sort order
 //   - poster grid (3 columns on a phone, more on wider screens)
-// When a pathway is switched on (Home tab), its titles get a colored tint.
+// When a pathway is switched on (Marvel Archive hub), its titles get a colored tint.
+// Opened from the Marvel Archive hub, so it has its own Back button.
 
 import { useMemo, useState } from 'react';
 import { View, Text, FlatList, Pressable, StyleSheet, useWindowDimensions } from 'react-native';
-import { Screen, Field, Pill, Button, SectionHeader, EmptyState } from '../../src/components/ui';
-import { PosterCard } from '../../src/components/media';
-import { useTheme, textStyles, spacing, radii, layout } from '../../src/theme';
-import { LIBRARY_MODES, SORT_OPTIONS } from '../../src/lib/constants';
-import { PLACEHOLDER_MOVIES } from '../../src/lib/placeholderData';
+import { Screen, Field, Pill, Button, SectionHeader, EmptyState, BackButton } from '../../../src/components/ui';
+import { PosterCard } from '../../../src/components/media';
+import { useTheme, textStyles, spacing, radii, layout } from '../../../src/theme';
+import { LIBRARY_MODES, SORT_OPTIONS } from '../../../src/lib/constants';
+import { PLACEHOLDER_MOVIES } from '../../../src/lib/placeholderData';
 
 // "For You" is an extra tab that only some accounts see on the real site
 const MODES = [...LIBRARY_MODES, { key: 'foryou', label: 'For You' }];
@@ -101,6 +103,7 @@ export default function LibraryScreen() {
 
   const header = (
     <View>
+      <BackButton fallbackHref="/universe/marvel" style={styles.back} />
       <Text style={[textStyles.eyebrow, { color: accent.pale }]}>Library</Text>
       <Text style={[textStyles.h1, styles.title, { color: colors.text }]}>Browse the archive</Text>
 
@@ -172,7 +175,7 @@ export default function LibraryScreen() {
   );
 
   return (
-    <Screen>
+    <Screen edges={['top', 'bottom']}>
       <FlatList
         // The key forces a clean redraw if the number of columns changes
         key={`cols-${cols}`}
@@ -202,6 +205,7 @@ export default function LibraryScreen() {
 }
 
 const styles = StyleSheet.create({
+  back: { marginTop: 4, marginBottom: 10 },
   title: { fontSize: 28, lineHeight: 31, marginTop: 8, marginBottom: 6 },
   modes: { flexDirection: 'row', borderBottomWidth: 1, marginTop: spacing.md, marginBottom: spacing.md },
   modeBtn: { flex: 1, alignItems: 'center', paddingVertical: 9, borderBottomWidth: 2, marginBottom: -1 },

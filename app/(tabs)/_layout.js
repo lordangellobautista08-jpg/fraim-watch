@@ -1,5 +1,8 @@
+
 // app/(tabs)/_layout.js
-// The bottom navigation bar: Home, Library, Characters, Menu.
+// The bottom navigation bar: Home, Browse, My List, Profile.
+// - Library and Characters are no longer tabs. They live inside the Marvel
+//   hub (app/universe/marvel), which you open from Browse.
 // - Active tab uses the current ACCENT color, so it turns purple or green when
 //   a pathway is switched on.
 // - The bar adds the phone's bottom safe-area inset, so it never sits under
@@ -41,9 +44,9 @@ export default function TabsLayout() {
       }}
     >
       <Tabs.Screen name="home" options={{ title: 'Home', tabBarIcon: tabIcon('home') }} />
-      <Tabs.Screen name="library" options={{ title: 'Library', tabBarIcon: tabIcon('film') }} />
-      <Tabs.Screen name="characters" options={{ title: 'Characters', tabBarIcon: tabIcon('people') }} />
-      <Tabs.Screen name="menu" options={{ title: 'Menu', tabBarIcon: tabIcon('menu') }} />
+      <Tabs.Screen name="browse" options={{ title: 'Browse', tabBarIcon: tabIcon('compass') }} />
+      <Tabs.Screen name="my-list" options={{ title: 'My List', tabBarIcon: tabIcon('bookmark') }} />
+      <Tabs.Screen name="profile" options={{ title: 'Profile', tabBarIcon: tabIcon('person') }} />
     </Tabs>
   );
 }

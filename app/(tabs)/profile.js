@@ -1,18 +1,19 @@
-// app/(tabs)/menu.js
-// Menu screen. The profile card now shows the signed-in user's real name and
-// email, and "Sign out" works (it asks first, then the app returns to the
-// sign-in screen by itself). The other rows are still placeholders that get
+
+// app/(tabs)/profile.js
+// Profile screen (was "Menu"). The profile card shows the signed-in user's real
+// name and email, and "Sign out" works (it asks first, then the app returns to
+// the sign-in screen by itself). The other rows are still placeholders that get
 // connected in later phases.
+// Progress and Custom Player were removed from this screen in Phase 3.
 
 import { View, Text, Pressable, Alert, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Screen, SectionHeader, ProgressBar, Chip } from '../../src/components/ui';
+import { Screen, SectionHeader, Chip } from '../../src/components/ui';
 import { useTheme, textStyles, spacing, radii } from '../../src/theme';
 import { hue } from '../../src/lib/hue';
 import { initials } from '../../src/lib/format';
 import { useAuthStore } from '../../src/store/authStore';
-import { PHASE_PROGRESS, STUDIO_PROGRESS } from '../../src/lib/placeholderData';
 
 // A rounded card that holds a group of rows
 function Group({ children }) {
@@ -50,23 +51,7 @@ function MenuRow({ icon, title, subtitle, badge, danger = false, last = false, o
   );
 }
 
-// One progress line: name on the left, "done / total" on the right, bar below
-function ProgressRow({ name, done, total, last = false }) {
-  const { colors } = useTheme();
-  return (
-    <View style={[styles.progRow, !last && { borderBottomWidth: 1, borderBottomColor: colors.line }]}>
-      <View style={styles.progTop}>
-        <Text style={[textStyles.small, { color: colors.textSoft, fontSize: 13 }]}>{name}</Text>
-        <Text style={[textStyles.small, { color: colors.gold, fontFamily: 'Inter_700Bold' }]}>
-          {done}/{total}
-        </Text>
-      </View>
-      <ProgressBar done={done} total={total} height={4} style={styles.progBar} />
-    </View>
-  );
-}
-
-export default function MenuScreen() {
+export default function ProfileScreen() {
   const { colors, accent } = useTheme();
   const signOut = useAuthStore((s) => s.signOut);
   const user = useAuthStore((s) => s.user);
@@ -92,7 +77,7 @@ export default function MenuScreen() {
 
   return (
     <Screen scroll>
-      <Text style={[textStyles.eyebrow, { color: accent.pale }]}>Menu</Text>
+      <Text style={[textStyles.eyebrow, { color: accent.pale }]}>Profile</Text>
       <Text style={[textStyles.h1, styles.title, { color: colors.text }]}>Your account</Text>
 
       {/* Profile card (real name and email) */}
@@ -115,34 +100,6 @@ export default function MenuScreen() {
             ) : null}
           </View>
         </View>
-      </Group>
-
-      {/* Progress */}
-      <SectionHeader title="Progress" gold />
-      <Group>
-        <Text style={[textStyles.eyebrow, styles.groupLabel, { color: colors.muted }]}>MCU phases</Text>
-        {PHASE_PROGRESS.map((p, i) => (
-          <ProgressRow key={p.name} {...p} last={i === PHASE_PROGRESS.length - 1} />
-        ))}
-      </Group>
-      <View style={styles.gap} />
-      <Group>
-        <Text style={[textStyles.eyebrow, styles.groupLabel, { color: colors.muted }]}>Studios</Text>
-        {STUDIO_PROGRESS.map((s, i) => (
-          <ProgressRow key={s.name} {...s} last={i === STUDIO_PROGRESS.length - 1} />
-        ))}
-      </Group>
-
-      {/* Custom Player */}
-      <SectionHeader title="Custom Player" gold />
-      <Group>
-        <MenuRow
-          icon="play-circle-outline"
-          title="Play by ID"
-          subtitle="Play any title with an IMDb, TMDB or AniList ID"
-          badge="Soon"
-          last
-        />
       </Group>
 
       {/* Account */}
@@ -170,8 +127,6 @@ export default function MenuScreen() {
 const styles = StyleSheet.create({
   title: { fontSize: 28, lineHeight: 31, marginTop: 8, marginBottom: spacing.lg },
   group: { borderWidth: 1, borderRadius: radii.box, overflow: 'hidden' },
-  groupLabel: { paddingHorizontal: 14, paddingTop: 12, paddingBottom: 4, letterSpacing: 1 },
-  gap: { height: 12 },
   profile: { flexDirection: 'row', alignItems: 'center', padding: 14, gap: 14 },
   avatar: {
     width: 56,
@@ -192,8 +147,5 @@ const styles = StyleSheet.create({
   },
   rowText: { flex: 1 },
   badge: { alignSelf: 'center' },
-  progRow: { paddingVertical: 10, paddingHorizontal: 14 },
-  progTop: { flexDirection: 'row', justifyContent: 'space-between' },
-  progBar: { marginTop: 6 },
   footnote: { marginTop: 22, textAlign: 'center' },
 });

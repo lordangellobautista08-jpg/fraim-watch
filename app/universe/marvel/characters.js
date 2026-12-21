@@ -1,17 +1,19 @@
-// app/(tabs)/characters.js
+
+// app/universe/marvel/characters.js
 // Characters screen (placeholder data): search box and round avatars grouped by
 // the MCU phase of their first appearance, like the website.
 // Photos come later; for now each avatar is a colored circle with initials.
+// Opened from the Marvel Archive hub, so it has its own Back button.
 
 import { useMemo, useState } from 'react';
 import { View, Text, Pressable, StyleSheet, useWindowDimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Screen, Field, SectionHeader, EmptyState } from '../../src/components/ui';
-import { useTheme, textStyles, spacing, layout } from '../../src/theme';
-import { PHASES } from '../../src/lib/constants';
-import { hue } from '../../src/lib/hue';
-import { initials } from '../../src/lib/format';
-import { PLACEHOLDER_CHARACTERS } from '../../src/lib/placeholderData';
+import { Screen, Field, SectionHeader, EmptyState, BackButton } from '../../../src/components/ui';
+import { useTheme, textStyles, spacing, layout } from '../../../src/theme';
+import { PHASES } from '../../../src/lib/constants';
+import { hue } from '../../../src/lib/hue';
+import { initials } from '../../../src/lib/format';
+import { PLACEHOLDER_CHARACTERS } from '../../../src/lib/placeholderData';
 
 // One character: round avatar, name, and "played by" line
 function CharacterItem({ character, width }) {
@@ -82,7 +84,8 @@ export default function CharactersScreen() {
   }, [query]);
 
   return (
-    <Screen scroll>
+    <Screen scroll edges={['top', 'bottom']}>
+      <BackButton fallbackHref="/universe/marvel" style={styles.back} />
       <Text style={[textStyles.eyebrow, { color: accent.pale }]}>Characters</Text>
       <Text style={[textStyles.h1, styles.title, { color: colors.text }]}>Heroes and villains</Text>
 
@@ -124,6 +127,7 @@ export default function CharactersScreen() {
 }
 
 const styles = StyleSheet.create({
+  back: { marginTop: 4, marginBottom: 10 },
   title: { fontSize: 28, lineHeight: 31, marginTop: 8, marginBottom: spacing.lg },
   grid: { flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -2 },
   avatar: {

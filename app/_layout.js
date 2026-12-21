@@ -1,3 +1,4 @@
+
 // app/_layout.js
 // The root layout: runs once when the app starts and wraps every screen.
 //   1. Starts listening for the Supabase login session
@@ -11,6 +12,8 @@
 //      IMPORTANT: the (auth) group must redirect directly to "/home" (not to
 //      "index"). Chaining a second redirect through index stalled and left a
 //      blank screen after signing in.
+//   5. Phase 3: the full-screen Search route and the Universe hubs (Marvel)
+//      sit in the signed-in group, so they are protected like Home.
 
 import { useEffect } from 'react';
 import { View } from 'react-native';
@@ -77,6 +80,8 @@ export default function RootLayout() {
         <Stack.Protected guard={isSignedIn} redirectTo="(auth)">
           <Stack.Screen name="index" />
           <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="search" />
+          <Stack.Screen name="universe" />
         </Stack.Protected>
 
         {/* Only while signed out. Redirects STRAIGHT to Home once signed in. */}

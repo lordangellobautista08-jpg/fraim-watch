@@ -1,12 +1,14 @@
+
 // app/(tabs)/home.js
 // Home screen (still placeholder content, except the greeting). Top to bottom:
-//   brand -> greeting -> Continue Watching -> Up Next -> stats and pathway boxes.
+//   brand + search button -> greeting -> Continue Watching -> Up Next -> stats and pathway boxes.
 // The greeting uses the signed-in user's real display name.
 // Tap a pathway box to switch the whole app's accent color (purple / green).
 // Tap it again to switch back to red.
+// The search button in the header opens the full-screen Search route.
 
 import { View, Text, ScrollView, StyleSheet } from 'react-native';
-import { Screen, SectionHeader } from '../../src/components/ui';
+import { Screen, SectionHeader, SearchButton } from '../../src/components/ui';
 import { PosterCard, StatBox, UpNextBanner } from '../../src/components/media';
 import { useTheme, textStyles, spacing, layout, PATHWAYS } from '../../src/theme';
 import { useThemeStore } from '../../src/store/themeStore';
@@ -42,10 +44,13 @@ export default function HomeScreen() {
 
   return (
     <Screen scroll>
-      {/* Branding */}
-      <Text style={[textStyles.brand, { color: colors.text }]}>
-        FRAIM <Text style={{ color: accent.main }}>/</Text> WATCH
-      </Text>
+      {/* Header: branding on the left, search button on the right */}
+      <View style={styles.header}>
+        <Text style={[textStyles.brand, { color: colors.text }]}>
+          FRAIM <Text style={{ color: accent.main }}>/</Text> WATCH
+        </Text>
+        <SearchButton />
+      </View>
 
       {/* Greeting */}
       <Text style={[textStyles.eyebrow, styles.eyebrow, { color: accent.pale }]}>Dashboard</Text>
@@ -110,6 +115,7 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
+  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   eyebrow: { marginTop: 22 },
   greeting: { fontSize: 26, lineHeight: 30, marginTop: 8, marginBottom: 6 },
   firstSection: { marginTop: 18 },

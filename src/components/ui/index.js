@@ -1,3 +1,4 @@
+
 // src/components/ui/index.js
 // Lets screens import several components in one line:
 //   import { Screen, Button, Pill } from '../../src/components/ui';
@@ -14,3 +15,5 @@ export { default as TextLink } from './TextLink';
 export { default as ProgressBar } from './ProgressBar';
 export { default as SectionHeader } from './SectionHeader';
 export { default as EmptyState } from './EmptyState';
+export { default as BackButton } from './BackButton';
+export { default as SearchButton } from './SearchButton';
