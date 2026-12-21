@@ -1,6 +1,7 @@
 // app/(tabs)/home.js
-// Home screen (placeholder data). Top to bottom, like the website's dashboard:
+// Home screen (still placeholder content, except the greeting). Top to bottom:
 //   brand -> greeting -> Continue Watching -> Up Next -> stats and pathway boxes.
+// The greeting uses the signed-in user's real display name.
 // Tap a pathway box to switch the whole app's accent color (purple / green).
 // Tap it again to switch back to red.
 
@@ -9,9 +10,9 @@ import { Screen, SectionHeader } from '../../src/components/ui';
 import { PosterCard, StatBox, UpNextBanner } from '../../src/components/media';
 import { useTheme, textStyles, spacing, layout, PATHWAYS } from '../../src/theme';
 import { useThemeStore } from '../../src/store/themeStore';
+import { useAuthStore } from '../../src/store/authStore';
 import { percent } from '../../src/lib/format';
 import {
-  PLACEHOLDER_USER,
   PLACEHOLDER_MOVIES,
   COLLECTION_STATS,
   PATHWAY_STATS,
@@ -19,9 +20,21 @@ import {
   UP_NEXT,
 } from '../../src/lib/placeholderData';
 
+// The website adds "I love you" for a few specific names. Same rule here:
+// letters only, case ignored, and the name may be one of these words repeated.
+const SPECIAL_NAME = /^(jai|jay|jaiane|jayane|jayan|jaian|yang|buyang|jajajai)+$/;
+
+function greetingFor(displayName) {
+  const name = String(displayName || '').trim();
+  const hello = name ? `Welcome back, ${name}.` : 'Welcome back.';
+  const special = SPECIAL_NAME.test(name.toLowerCase().replace(/[^a-z]/g, ''));
+  return `${hello} Ready for your next watch?${special ? ' I love you ❤️' : ''}`;
+}
+
 export default function HomeScreen() {
   const { colors, accent, activePathway } = useTheme();
   const togglePathway = useThemeStore((s) => s.togglePathway);
+  const displayName = useAuthStore((s) => s.displayName);
 
   const pct = percent(COLLECTION_STATS.done, COLLECTION_STATS.total);
   const next = UP_NEXT[activePathway] || UP_NEXT.default;
@@ -37,7 +50,7 @@ export default function HomeScreen() {
       {/* Greeting */}
       <Text style={[textStyles.eyebrow, styles.eyebrow, { color: accent.pale }]}>Dashboard</Text>
       <Text style={[textStyles.h1, styles.greeting, { color: colors.text }]}>
-        Welcome back, {PLACEHOLDER_USER.name}. Ready for your next Marvel movie?
+        {greetingFor(displayName)}
       </Text>
 
       {/* Continue Watching: a horizontal row that runs edge to edge */}

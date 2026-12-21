@@ -4,9 +4,13 @@
 //   2. Keeps the splash screen visible until the fonts have loaded AND the
 //      app knows whether someone is signed in
 //   3. Sets a light status bar (clock/battery icons) for the dark theme
-//   4. Provides the Stack navigator that holds the tabs
-//
-// (Stage 4 will add the redirects that send signed-out users to sign in.)
+//   4. PROTECTED NAVIGATION (Expo Router SDK 58): a screen whose guard fails
+//      stays registered but renders a redirect to its "redirectTo" target.
+//        signed in  -> the (auth) group redirects STRAIGHT to /home
+//        signed out -> the signed-in group redirects to (auth)
+//      IMPORTANT: the (auth) group must redirect directly to "/home" (not to
+//      "index"). Chaining a second redirect through index stalled and left a
+//      blank screen after signing in.
 
 import { useEffect } from 'react';
 import { View } from 'react-native';
@@ -43,12 +47,6 @@ export default function RootLayout() {
     useAuthStore.getState().init();
   }, []);
 
-  // TEMPORARY (Stage 2): print the login status in the terminal so we can
-  // check it works. This is removed in Stage 4.
-  useEffect(() => {
-    console.log('[Stage2] auth status:', authStatus);
-  }, [authStatus]);
-
   // The app is "ready" when fonts are done (or failed) and the session is known
   const ready = (fontsLoaded || fontError) && authStatus !== 'loading';
 
@@ -63,16 +61,29 @@ export default function RootLayout() {
   // Draw nothing until ready (the splash screen is still showing)
   if (!ready) return null;
 
+  const isSignedIn = authStatus === 'signedIn';
+
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
       <StatusBar style="light" />
       <Stack
         screenOptions={{
           headerShown: false,
-          animation: 'fade',
+          animation: 'none',
           contentStyle: { backgroundColor: colors.bg },
         }}
-      />
+      >
+        {/* Only while signed in */}
+        <Stack.Protected guard={isSignedIn} redirectTo="(auth)">
+          <Stack.Screen name="index" />
+          <Stack.Screen name="(tabs)" />
+        </Stack.Protected>
+
+        {/* Only while signed out. Redirects STRAIGHT to Home once signed in. */}
+        <Stack.Protected guard={!isSignedIn} redirectTo="/home">
+          <Stack.Screen name="(auth)" />
+        </Stack.Protected>
+      </Stack>
     </View>
   );
 }

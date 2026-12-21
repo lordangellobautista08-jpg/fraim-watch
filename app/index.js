@@ -1,6 +1,8 @@
 // app/index.js
 // The very first route ("/"). It immediately sends the user to the Home tab.
-// (Later, in Phase 2, this is where we'll send signed-out users to sign in.)
+// This is used when the app opens while already signed in. Signing in from the
+// sign-in screen does NOT go through here: the root layout redirects straight
+// to /home.
 
 import { Redirect } from 'expo-router';
 

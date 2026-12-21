@@ -7,7 +7,7 @@
 //         failure: { ok: false, error: 'friendly message', code: 'machine_code' | null }
 //   - uses only the publishable key through src/lib/supabase.js
 //
-// The screens (Stage 4) call these and just show result.error when ok is false.
+// The screens call these and just show result.error when ok is false.
 
 import { supabase } from '../lib/supabase';
 import { secureStorage } from '../lib/secureStorage';
@@ -142,4 +142,46 @@ export async function signOut() {
   }
 
   return { ok: true, warning: problem ? friendlyAuthError(problem) : null };
+}
+
+// ---------------------------------------------------------------------------
+// Password recovery (Stage 4)
+//   Asks Supabase to email a reset link. NO redirect address is passed on
+//   purpose: Supabase then uses your project's configured Site URL (the
+//   website), so this works with no dashboard changes. An in-app reset screen
+//   would need "fraimwatch://" added to Supabase's allowed redirect URLs.
+//
+//   For privacy, Supabase answers "ok" even if no account uses that email,
+//   so the screen must not say whether an account exists.
+// ---------------------------------------------------------------------------
+export async function requestPasswordReset(email) {
+  const cleanEmail = String(email || '').trim();
+
+  const problem = validateEmail(cleanEmail);
+  if (problem) return fail(problem, 'invalid_email');
+
+  try {
+    const { error } = await supabase.auth.resetPasswordForEmail(cleanEmail);
+    if (error) return fail(friendlyAuthError(error), error.code || null);
+    return { ok: true };
+  } catch (err) {
+    return fail(friendlyAuthError(err));
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Send the sign-up confirmation email again (used when the project requires
+// email confirmation).
+// ---------------------------------------------------------------------------
+export async function resendConfirmation(email) {
+  const cleanEmail = String(email || '').trim();
+  if (!cleanEmail) return fail('Enter your email.', 'missing_fields');
+
+  try {
+    const { error } = await supabase.auth.resend({ type: 'signup', email: cleanEmail });
+    if (error) return fail(friendlyAuthError(error), error.code || null);
+    return { ok: true };
+  } catch (err) {
+    return fail(friendlyAuthError(err));
+  }
 }
